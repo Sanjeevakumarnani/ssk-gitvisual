@@ -205,7 +205,7 @@ const DIALOGUE=[
 let storyIdx=0; const storyDone=new Set(JSON.parse(localStorage.getItem("gv-story")||"[]"));
 function renderStory(){
  $("#journey").innerHTML=STORY.map((c,i)=>`<button class="stop ${i===storyIdx?"now":""} ${storyDone.has(i)?"done":""}" data-story="${i}" title="${c.title}"><span>${storyDone.has(i)?"✓":i+1}</span><small>${c.title.split(":")[0].split("—")[0]}</small></button>${i<STORY.length-1?'<span class="track"></span>':""}`).join("");
- $$("#journey [data-story]").forEach(b=>b.onclick=()=>{storyIdx=+b.dataset.story;renderStory()});
+ $$("#journey [data-story]").forEach(b=>b.onclick=()=>{storyIdx=+b.dataset.story;renderStory()});const cur=$("#journey .stop.now");if(cur)cur.scrollIntoView({inline:"center",block:"nearest",behavior:"smooth"});
  const c=STORY[storyIdx];
  $("#storyMain").innerHTML=`
  <div class="ep-top"><span class="ep-badge">EPISODE ${storyIdx+1} / ${STORY.length}</span><div class="ep-bar"><i style="width:${(storyIdx+1)/STORY.length*100}%"></i></div></div>

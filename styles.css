@@ -217,3 +217,5 @@ html,body{overflow-x:hidden}
 .story-cmds code span{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--orange);color:#fff;font-size:11px;font-weight:900;margin-right:10px}
 .story-nav .next{background:var(--orange)}
 @media(max-width:700px){.cast{grid-template-columns:repeat(2,1fr)}.episode{padding:20px}.dialogue .line{max-width:94%}}
+.journey-hint{font:800 11px "IBM Plex Mono";letter-spacing:.14em;color:var(--orange);text-transform:uppercase;margin:0}
+@media(max-width:700px){.story-nav button{flex:1;padding:14px 10px}}

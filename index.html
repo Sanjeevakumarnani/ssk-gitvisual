@@ -12,7 +12,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23171410'/%3E%3Ccircle cx='20' cy='44' r='7' fill='%23E94E2B'/%3E%3Ccircle cx='20' cy='20' r='7' fill='%23F3EEE3'/%3E%3Ccircle cx='44' cy='20' r='7' fill='%230E7C6B'/%3E%3Cpath d='M20 37V27M27 20h10' stroke='%23F3EEE3' stroke-width='5'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Fraunces:ital,opsz,wght@1,9..144,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=3">
 </head><body>
 <header class="top">
   <a class="brand" href="#top"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><span>SSK <b>GitVisual</b></span></a>
@@ -30,8 +30,8 @@
     <h1>Don’t memorize commands.<br><em>See them move.</em></h1>
     <p class="lede">Every command is just moving work between <b>four places</b>. Once you see the places, <code>add</code>, <code>commit</code>, <code>push</code>, <code>rebase</code> and <code>reset</code> stop being scary words.</p>
     <div class="hero-cta">
-      <a class="btn primary" href="#play">▶ Try the live playground</a>
-      <a class="btn" href="#atlas">Browse all <span class="total-count">333</span> commands →</a>
+      <a class="btn primary" href="#story">▶ Start Episode 1 — The Story</a>
+      <a class="btn" href="#play">Try playground</a><a class="btn" href="#atlas">Browse all <span class="total-count">333</span> commands →</a>
     </div>
     <ul class="counts">
       <li><b data-count="145">0</b><span>Git commands<br><small>Git 2.43, verified</small></span></li>
@@ -68,7 +68,7 @@
   <div><b>⚙️ Arjun</b><span>Backend + DB</span></div>
   <div><b>👨‍🏫 Sir</b><span>Client</span></div>
  </div>
- <div class="journey" id="journey"></div>
+ <p class="journey-hint">Your journey — swipe →</p><div class="journey" id="journey"></div>
  <article class="episode" id="storyMain"></article>
 </section>
 <section id="play" class="section dark">
@@ -170,9 +170,9 @@
 </footer>
 </main>
 <div class="toast" id="toast" role="status"></div>
-<script src="data.js"></script>
-<script src="ghdata.js"></script>
-<script src="topics.js"></script>
-<script src="story.js"></script>
-<script src="app.js"></script>
+<script src="data.js?v=3"></script>
+<script src="ghdata.js?v=3"></script>
+<script src="topics.js?v=3"></script>
+<script src="story.js?v=3"></script>
+<script src="app.js?v=3"></script>
 </body></html>
