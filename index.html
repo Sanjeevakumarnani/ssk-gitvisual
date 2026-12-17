@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SSK GitVisual — See Every Git & GitHub Command Move</title>
+<meta name="description" content="Learn all 145 Git commands, every GitHub CLI subcommand and all GitHub options visually: working tree, staging, local history, remote, branches, undo, GitHub PRs, Actions and recovery — by SANJEEVA.">
+<meta property="og:title" content="SSK GitVisual — See Every Command Move">
+<meta property="og:description" content="145 Git commands + 188 GitHub CLI commands + all GitHub web options, taught visually with a live simulator.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ssk-gitvisual.vercel.app">
+<meta property="og:image" content="https://ssk-gitvisual.vercel.app/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23171410'/%3E%3Ccircle cx='20' cy='44' r='7' fill='%23E94E2B'/%3E%3Ccircle cx='20' cy='20' r='7' fill='%23F3EEE3'/%3E%3Ccircle cx='44' cy='20' r='7' fill='%230E7C6B'/%3E%3Cpath d='M20 37V27M27 20h10' stroke='%23F3EEE3' stroke-width='5'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Fraunces:ital,opsz,wght@1,9..144,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head><body>
+<header class="top">
+  <a class="brand" href="#top"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><span>SSK <b>GitVisual</b></span></a>
+  <nav aria-label="Sections">
+    <a href="#play">Playground</a><a href="#path">Path</a><a href="#topics">Topics</a><a href="#atlas">Atlas</a><a href="#ghweb">GitHub options</a><a href="#compare">Confusions</a><a href="#workflows">Workflows</a><a href="#quiz">Quiz</a>
+  </nav>
+  <div class="progress" title="Commands marked learned"><span id="progText">0 learned</span><span class="bar"><i id="progBar"></i></span></div>
+</header>
+
+<main id="top">
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-copy">
+    <p class="kicker">GIT + GITHUB · VISUAL FIRST · BY SANJEEVA</p>
+    <h1>Don’t memorize commands.<br><em>See them move.</em></h1>
+    <p class="lede">Every command is just moving work between <b>four places</b>. Once you see the places, <code>add</code>, <code>commit</code>, <code>push</code>, <code>rebase</code> and <code>reset</code> stop being scary words.</p>
+    <div class="hero-cta">
+      <a class="btn primary" href="#play">▶ Try the live playground</a>
+      <a class="btn" href="#atlas">Browse all <span class="total-count">333</span> commands →</a>
+    </div>
+    <ul class="counts">
+      <li><b data-count="145">0</b><span>Git commands<br><small>Git 2.43, verified</small></span></li>
+      <li><b data-count="188">0</b><span>GitHub CLI commands<br><small>every subcommand, gh 2.102</small></span></li>
+      <li><b data-count="50">0</b><span>topics, 8 worlds<br><small>+ all GitHub web options</small></span></li>
+      <li><b data-count="4">0</b><span>places work lives<br><small>the whole secret</small></span></li>
+    </ul>
+  </div>
+  <div class="stage" aria-label="The four places">
+    <div class="stage-head"><span>THE WHOLE SECRET</span><button id="journeyBtn" class="chip">▶ Play the journey</button></div>
+    <div class="places" id="places">
+      <div class="place p-work" data-place="0"><span class="pnum">1</span><h3>Working tree</h3><p>Files you edit</p><code>index.html ✎</code></div>
+      <div class="arrow" data-arrow="0"><code>git add</code><span>→</span></div>
+      <div class="place p-stage" data-place="1"><span class="pnum">2</span><h3>Staging</h3><p>Picked for next snapshot</p><code>index.html ✓</code></div>
+      <div class="arrow" data-arrow="1"><code>git commit</code><span>→</span></div>
+      <div class="place p-local" data-place="2"><span class="pnum">3</span><h3>Local repo</h3><p>Your history (.git)</p><code>● a1b2c3d</code></div>
+      <div class="arrow" data-arrow="2"><code>git push</code><span>→</span></div>
+      <div class="place p-remote" data-place="3"><span class="pnum">4</span><h3>Remote</h3><p>GitHub, shared</p><code>origin/main</code></div>
+      <div class="token" id="token">index.html</div>
+    </div>
+    <p class="stage-note" id="journeyNote">Click <b>Play the journey</b> — one file travels all four places. <code>fetch</code>/<code>pull</code> travel back ←.</p>
+    <div class="legend">
+      <span><i class="dot d-work"></i>Working</span><span><i class="dot d-stage"></i>Staging</span><span><i class="dot d-local"></i>Local history</span><span><i class="dot d-remote"></i>Remote / GitHub</span>
+    </div>
+  </div>
+</section>
+
+<!-- PLAYGROUND -->
+<section id="play" class="section dark">
+  <div class="sec-head"><span class="sec-num">01</span><div><h2>Live playground</h2><p>Type real commands — or tap cards on mobile. Watch files, branches and HEAD move. This is a safe simulation; nothing touches a real repo.</p></div></div>
+  <div class="scenarios" role="group" aria-label="Scenarios">
+    <button data-scenario="first" class="scen active">1 · First push</button>
+    <button data-scenario="feature" class="scen">2 · Feature branch</button>
+    <button data-scenario="merge" class="scen">3 · Merge</button>
+    <button data-scenario="undo" class="scen">4 · Undo safely</button>
+    <button data-scenario="team" class="scen">5 · Teammate pushed</button>
+    <button id="resetSim" class="scen ghost">↺ Reset</button>
+  </div>
+  <div class="play-grid">
+    <div class="terminal">
+      <div class="term-head"><span></span><span></span><span></span><b>terminal — try: git status · git add . · git commit -m "hi" · git branch feature · git switch feature · git push</b></div>
+      <div id="termOut" class="term-out" aria-live="polite"></div>
+      <form id="termForm" class="term-form"><label for="termIn">$</label><input id="termIn" autocomplete="off" spellcheck="false" placeholder='git commit -m "Add login"'><button>Run ↵</button></form>
+      <div class="cards" id="cmdCards"></div>
+    </div>
+    <div class="sim">
+      <div class="sim-areas">
+        <div class="area a-work"><h4>1 Working</h4><div id="areaWork"></div></div>
+        <div class="area a-stage"><h4>2 Staging</h4><div id="areaStage"></div></div>
+        <div class="area a-remote"><h4>4 Remote</h4><div id="areaRemote"></div></div>
+      </div>
+      <div class="graph-wrap"><h4>3 Local history — commit graph <span id="headLabel"></span></h4><svg id="graph" viewBox="0 0 720 220" role="img" aria-label="Commit graph"></svg></div>
+      <p class="what" id="whatHappened" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<!-- PATH -->
+<section id="path" class="section">
+  <div class="sec-head"><span class="sec-num">02</span><div><h2>The learning path</h2><p>Seven levels, in the order real work needs them. Don’t start with plumbing — earn it at Level 7.</p></div></div>
+  <ol class="path" id="pathList"></ol>
+</section>
+
+<!-- TOPICS -->
+<section id="topics" class="section tint">
+  <div class="sec-head"><span class="sec-num">03</span><div><h2>Every topic, categorized</h2><p>Git <i>and</i> GitHub — concepts, collaboration, automation, security, internals. Tap a topic to see it simply, then jump to its commands.</p></div></div>
+  <div class="filters" id="topicFilters"></div>
+  <div class="topic-grid" id="topicGrid"></div>
+  <div class="topic-detail" id="topicDetail" hidden></div>
+</section>
+
+<!-- ATLAS -->
+<section id="atlas" class="section">
+  <div class="sec-head"><span class="sec-num">04</span><div><h2>Command atlas — all <span class="total-count">333</span></h2><p><b>145 Git commands</b> (every one in <code>git help -a</code>) + <b>188 GitHub CLI commands</b> (every <code>gh</code> subcommand, separately categorized). Choose your universe, choose a category, learn only that. Honest tiers: <b>T1</b> everyday · <b>T2</b> advanced · <b>T3</b> plumbing · <b>T4</b> legacy.</p></div></div>
+  <div class="universe" id="universe" role="group" aria-label="Choose Git or GitHub"></div>
+  <div class="chooser" id="chooser"></div>
+  <div class="atlas-tools">
+    <input id="search" type="search" placeholder="Search command, use, or feeling… try: undo, branch, publish, secret" aria-label="Search commands">
+    <div class="filters" id="tierFilters"></div>
+    <div class="filters" id="catFilters"></div>
+  </div>
+  <p class="result-count" id="resultCount"></p>
+  <div class="atlas-grid">
+    <div class="cmd-list" id="cmdList"></div>
+    <aside class="cmd-detail" id="cmdDetail" aria-live="polite"></aside>
+  </div>
+</section>
+
+<!-- GITHUB WEB OPTIONS -->
+<section id="ghweb" class="section">
+  <div class="sec-head"><span class="sec-num">04B</span><div><h2>All GitHub options, categorized</h2><p>Every area of the GitHub website — repository, pull requests, issues, Actions, security, settings, profile, organization, explore. Choose a category, understand each option and when to use it.</p></div></div>
+  <div class="filters" id="ghwebFilters"></div>
+  <div class="topic-grid" id="ghwebGrid"></div>
+</section>
+
+<!-- COMPARE -->
+<section id="compare" class="section tint">
+  <div class="sec-head"><span class="sec-num">05</span><div><h2>Confusing pairs, side by side</h2><p>The eight mix-ups that cause 90% of Git fear — settled visually.</p></div></div>
+  <div class="compare-grid" id="compareGrid"></div>
+</section>
+
+<!-- WORKFLOWS -->
+<section id="workflows" class="section">
+  <div class="sec-head"><span class="sec-num">06</span><div><h2>Real workflows, step by step</h2><p>How professionals actually use these commands together. Tap a workflow, follow the numbered steps.</p></div></div>
+  <div class="filters" id="flowFilters"></div>
+  <div class="flow" id="flowDetail"></div>
+</section>
+
+<!-- DANGER -->
+<section id="danger" class="section danger-sec">
+  <div class="sec-head"><span class="sec-num">07</span><div><h2>Danger zone &amp; panic protocol</h2><p>Committed ≈ recoverable. Uncommitted = fragile. Before any risky command: <code>git status</code> → <code>git branch backup-now</code> → then act.</p></div></div>
+  <div class="danger-grid" id="dangerGrid"></div>
+  <div class="undo-ladder" id="undoLadder"></div>
+</section>
+
+<!-- QUIZ -->
+<section id="quiz" class="section dark">
+  <div class="sec-head"><span class="sec-num">08</span><div><h2>Check yourself</h2><p>Ten real situations. Pick the command you’d actually run.</p></div></div>
+  <div class="quiz" id="quizBox"></div>
+</section>
+
+<footer>
+  <p><b>SSK GitVisual</b> by SANJEEVA · Built from official Git 2.43 command list + GitHub CLI 2.102 groups, Pro Git order (porcelain → internals), and visual-learning research. Simulation is labelled simulation — always verify with <code>git help &lt;command&gt;</code>.</p>
+  <p class="foot-links"><a href="#play">Playground</a><a href="#topics">Topics</a><a href="#atlas">Atlas</a><a href="#ghweb">GitHub options</a><a href="#danger">Panic protocol</a></p>
+</footer>
+</main>
+<div class="toast" id="toast" role="status"></div>
+<script src="data.js"></script>
+<script src="ghdata.js"></script>
+<script src="topics.js"></script>
+<script src="app.js"></script>
+</body></html>
