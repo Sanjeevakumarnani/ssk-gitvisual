@@ -1,5 +1,5 @@
 /* Topics, path, comparisons, workflows, danger, quiz */
-const TOPIC_CATS=["Foundations","Daily workflow","Branching & history","GitHub collaboration","Automation","Security & quality","Recovery","Internals"];
+const TOPIC_CATS=["Foundations","Daily workflow","Branching & history","GitHub collaboration","Automation","Security & quality","Recovery","Internals","Real project & interview"];
 const T=(title,cat,icon,simple,visual,cmds,tip)=>({title,cat,icon,simple,visual,cmds,tip});
 const TOPICS=[
 T("What is Git?","Foundations","◆","A time machine for folders. Every commit is a full snapshot + parent pointer + message, named by a hash. No server needed.","snapshot",["git init","git commit","git log"],"Git = local engine. GitHub = hosted home + teamwork layer."),
@@ -53,6 +53,21 @@ T("Packfiles & gc","Internals","▣","Objects compressed into packs with deltas.
 T("Protocols & hosting","Internals","⇄","HTTPS, SSH, git:// — smart protocol negotiates only missing objects.","remote",["git daemon","git http-backend","git ls-remote"],"Fetch sends 'have/want', gets minimal pack."),
 T("Porcelain vs plumbing","Internals","⚙","Porcelain = friendly verbs for humans. Plumbing = stable low-level for scripts.","plumbing",["git help","git rev-parse","git for-each-ref"],"Learn porcelain first; plumbing explains magic."),
 ];
+
+TOPICS.push(
+T("Plan before code","Real project & interview","✎","Make a plan before doing anything: modules, data, APIs, repos, order. Clean and clear plan = clean code later.","inspect",["git init","gh issue","gh project"],"Reality: client may give few modules, garbage, or nothing — plan adapts."),
+T("Tech stack by use case","Real project & interview","⚙","Choose stack only for the use case: React+Vite frontend, Node.js API, SQL database. If only this is needed, don't add more.","config",["git config","gh repo"],"Don't create a new workflow when existing one works — ask: what is next step?"),
+T("Separate FE / BE / DB repos","Real project & interview","⑂","Frontend repo, backend repo, database schema/migrations repo — split so teams work parallel without tight coupling.","branch",["gh repo","git clone","git submodule"],"Split front, back, database; rework each repo independently."),
+T("Loose vs tight coupling","Real project & interview","≋","Existing code must not be tightly coupled. Loose coupling = change one module without breaking all. Saves time, cost, improves security.","merge",["git branch","git log"],"Simple & clean beats clever & coupled."),
+T("Node packages & versions","Real project & interview","▣","package.json = dependencies + versions; lockfile = exact tree. Core packages, predefined tasks/scripts. Never commit node_modules.","file",["git check-ignore","git status"],"Version mismatch? Check package.json + lockfile first."),
+T("Database core: indexing + SQL","Real project & interview","▤","Go through core: tables, relations, indexing, SQL queries. It must be optimized — index searched columns, avoid N+1, EXPLAIN queries.","inspect",["git log","gh issue"],"Clean, time-efficient, quick queries are mandatory."),
+T("SQL injection security","Real project & interview","⛨","Never build SQL with user input strings. Parameterized queries/prepared statements, validate input, least-privilege DB user.","danger",["gh secret","git grep"],"Security concern #1 in every backend interview."),
+T("Debugging & root cause","Real project & interview","⌕","Base/root thing: reproduce, isolate, read logs, bisect history, blame line, fix root cause not symptom. Know that from beginning.","inspect",["git bisect","git blame","git log"],"Debugging skill = learn everything basic, deeply."),
+T("Merge conflicts — how?","Real project & interview","⚔","Same lines edited both sides. Read markers, keep correct combined truth, test, add, continue. Abort is safe exit.","merge",["git merge","git mergetool","git rerere"],"Interview favourite: explain calmly with example."),
+T("Clean documented code","Real project & interview","✓","Mandatory maintain: clean code, documented for every feature, README, comments why not what. Must maintain always.","snapshot",["git commit","gh pr"],"Garbage code given? Refactor small, documented steps."),
+T("Interview: repo code given","Real project & interview","◎","They give repo code: walk structure, run it, find entry point, trace one feature FE→API→DB, explain Git flow + one conflict/debug story.","history",["git log","gh repo","git show"],"Git commands + project story together win interviews."),
+T("Time · Cost · Security · Simple","Real project & interview","◆","Every decision trades time, cost-efficiency, security, simplicity. Choose simple & clean that is secure enough and ships.","config",["gh project","git branch"],"Ask next step before creating new workflow."),
+);
 const PATH=[
 ["Level 1 · First save","init/clone → status → add → commit → log. The four places.","git status"],
 ["Level 2 · Share it","remote → push → fetch → pull. GitHub repo + README.","git push"],

@@ -186,6 +186,26 @@ renderFilters();renderList();selectCommand("git add");saveLearned();
 /* open-command links everywhere */
 function bindOpen(root=document){root.querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>{selectCommand(b.dataset.open);document.getElementById("atlas").scrollIntoView({behavior:"smooth"})})}
 bindOpen();
+
+/* ---------- Story Mode ---------- */
+let storyIdx=0; const storyDone=new Set(JSON.parse(localStorage.getItem("gv-story")||"[]"));
+function renderStory(){
+ $("#storyList").innerHTML=STORY.map((c,i)=>`<button class="${i===storyIdx?"active":""}" data-story="${i}"><small>${c.ch}</small>${c.title}${storyDone.has(i)?" ✓":""}</button>`).join("");
+ $$("#storyList button").forEach(b=>b.onclick=()=>{storyIdx=+b.dataset.story;renderStory()});
+ const c=STORY[storyIdx];
+ $("#storyMain").innerHTML=`<span class="cat">${c.ch} · ${storyIdx+1}/${STORY.length}</span><h3>${c.title}</h3><p class="scene">${c.scene}</p>
+ <div class="story-visual">${c.visual.map((v,i)=>`${i?'<span class="arrow">→</span>':''}<span class="sv-box">${v}</span>`).join("")}</div>
+ <ul class="story-points">${c.points.map(x=>`<li>${x}</li>`).join("")}</ul>
+ <div class="story-cmds">${c.cmds.map(x=>`<code>${esc(x)}</code>`).join("")}</div>
+ <div class="story-q"><b>Question:</b> ${c.q}<div class="opts">${c.opts.map((o,i)=>`<button data-opt="${i}">${o}</button>`).join("")}</div><p class="why" hidden></p></div>
+ <div class="story-nav"><button id="storyPrev" ${storyIdx===0?"disabled":""}>← Previous</button><button id="storyNext">${storyIdx===STORY.length-1?"Finish ✓":"Next chapter →"}</button></div>`;
+ $$("#storyMain [data-opt]").forEach(b=>b.onclick=()=>{const ok=+b.dataset.opt===c.ans;b.classList.add(ok?"right":"wrong");const w=$("#storyMain .why");w.hidden=false;w.textContent=(ok?"✓ Correct. ":"✗ Not quite. ")+c.why;if(ok){storyDone.add(storyIdx);localStorage.setItem("gv-story",JSON.stringify([...storyDone]));renderStoryListOnly()}});
+ const prev=$("#storyPrev"),next=$("#storyNext");
+ if(prev)prev.onclick=()=>{storyIdx--;renderStory()};
+ if(next)next.onclick=()=>{if(storyIdx<STORY.length-1){storyIdx++;renderStory();$("#story").scrollIntoView({behavior:"smooth"})}else{$("#play").scrollIntoView({behavior:"smooth"})}};
+}
+function renderStoryListOnly(){$$("#storyList button").forEach((b,i)=>{if(storyDone.has(i)&&!b.textContent.includes("✓"))b.textContent+=" ✓"})}
+renderStory();
 /* ---------- GitHub web options ---------- */
 let ghwebCat="All";
 function renderGhweb(){

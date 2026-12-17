@@ -17,7 +17,7 @@
 <header class="top">
   <a class="brand" href="#top"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><span>SSK <b>GitVisual</b></span></a>
   <nav aria-label="Sections">
-    <a href="#play">Playground</a><a href="#path">Path</a><a href="#topics">Topics</a><a href="#atlas">Atlas</a><a href="#ghweb">GitHub options</a><a href="#compare">Confusions</a><a href="#workflows">Workflows</a><a href="#quiz">Quiz</a>
+    <a href="#story">Story</a><a href="#play">Playground</a><a href="#path">Path</a><a href="#topics">Topics</a><a href="#atlas">Atlas</a><a href="#ghweb">GitHub options</a><a href="#compare">Confusions</a><a href="#workflows">Workflows</a><a href="#quiz">Quiz</a>
   </nav>
   <div class="progress" title="Commands marked learned"><span id="progText">0 learned</span><span class="bar"><i id="progBar"></i></span></div>
 </header>
@@ -36,7 +36,7 @@
     <ul class="counts">
       <li><b data-count="145">0</b><span>Git commands<br><small>Git 2.43, verified</small></span></li>
       <li><b data-count="188">0</b><span>GitHub CLI commands<br><small>every subcommand, gh 2.102</small></span></li>
-      <li><b data-count="50">0</b><span>topics, 8 worlds<br><small>+ all GitHub web options</small></span></li>
+      <li><b data-count="62">0</b><span>topics, 9 worlds<br><small>+ story mode &amp; GitHub options</small></span></li>
       <li><b data-count="4">0</b><span>places work lives<br><small>the whole secret</small></span></li>
     </ul>
   </div>
@@ -60,6 +60,10 @@
 </section>
 
 <!-- PLAYGROUND -->
+<section class="wrap" id="story">
+ <div class="sec-head"><span class="num">★</span><div><h2>The Story — build a real project, zero to team</h2><p>Learn in flow, like real life: plan → separate frontend / backend / database repos → team collaboration → conflict while pushing → merge conflict → debugging → release → interview. Every chapter: real situation, visual, exact commands, and a question. Based on real handwritten project notes.</p></div></div>
+ <div class="story-layout"><div class="story-list" id="storyList"></div><article class="story-main" id="storyMain"></article></div>
+</section>
 <section id="play" class="section dark">
   <div class="sec-head"><span class="sec-num">01</span><div><h2>Live playground</h2><p>Type real commands — or tap cards on mobile. Watch files, branches and HEAD move. This is a safe simulation; nothing touches a real repo.</p></div></div>
   <div class="scenarios" role="group" aria-label="Scenarios">
@@ -155,12 +159,13 @@
 
 <footer>
   <p><b>SSK GitVisual</b> by SANJEEVA · Built from official Git 2.43 command list + GitHub CLI 2.102 groups, Pro Git order (porcelain → internals), and visual-learning research. Simulation is labelled simulation — always verify with <code>git help &lt;command&gt;</code>.</p>
-  <p class="foot-links"><a href="#play">Playground</a><a href="#topics">Topics</a><a href="#atlas">Atlas</a><a href="#ghweb">GitHub options</a><a href="#danger">Panic protocol</a></p>
+  <p class="foot-links"><a href="#story">Story</a><a href="#play">Playground</a><a href="#topics">Topics</a><a href="#atlas">Atlas</a><a href="#ghweb">GitHub options</a><a href="#danger">Panic protocol</a></p>
 </footer>
 </main>
 <div class="toast" id="toast" role="status"></div>
 <script src="data.js"></script>
 <script src="ghdata.js"></script>
 <script src="topics.js"></script>
+<script src="story.js"></script>
 <script src="app.js"></script>
 </body></html>
