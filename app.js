@@ -188,20 +188,6 @@ function bindOpen(root=document){root.querySelectorAll("[data-open]").forEach(b=
 bindOpen();
 
 /* ---------- Story Mode: linear storybook ---------- */
-const DIALOGUE=[
-[["Sir","I need an academy website. Login, courses, payments. Some old code exists, few modules only."],["SANJEEVA","First plan, clean and clear. Tech stack by use case only — React+Vite, Node, SQL. No extra workflow."]],
-[["Priya","One repo for everything?"],["SANJEEVA","No. Split front, back, database — three repos. Loose coupling, parallel work, separate deploy."]],
-[["Priya","Vite app ready. Push everything?"],["SANJEEVA","Check .gitignore first — node_modules never goes to Git. package.json carries versions."]],
-[["Arjun","Login API done, query built with user input."],["SANJEEVA","Stop — that's SQL injection. Parameterized query, input is data, never code."]],
-[["Sir","Search is very slow."],["Arjun","No index on email. Adding index, checking EXPLAIN — optimized, quick."]],
-[["Priya","I joined! Where do I start?"],["SANJEEVA","Clone, pull main, branch per feature, PR for review. Nobody pushes to main."]],
-[["Priya","Push rejected! Non-fast-forward!"],["SANJEEVA","Normal. Arjun merged first. Fetch, rebase, test, push. Never force."]],
-[["Arjun","Merge conflict — we both edited login heading."],["SANJEEVA","Read markers, write final truth together, test, add, commit. Abort is safe exit."]],
-[["Sir","Payment done, course not unlocked!"],["SANJEEVA","Reproduce, logs, bisect history — find root thing, fix root cause, add test."]],
-[["Sir","Release it today."],["SANJEEVA","Tag v1.0, migration first, API deploy, web deploy, verify. Rollback ready."]],
-[["Priya","Feature works, documentation pending."],["SANJEEVA","Mandatory maintain: clean documented code for every feature. Then ship."]],
-[["Interviewer","Here is repo code. Explain your project."],["SANJEEVA","Structure, FE→API→DB flow, Git story, one conflict, one debug, security."]],
-];
 let storyIdx=0; const storyDone=new Set(JSON.parse(localStorage.getItem("gv-story")||"[]"));
 function renderStory(){
  $("#journey").innerHTML=STORY.map((c,i)=>`<button class="stop ${i===storyIdx?"now":""} ${storyDone.has(i)?"done":""}" data-story="${i}" title="${c.title}"><span>${storyDone.has(i)?"✓":i+1}</span><small>${c.title.split(":")[0].split("—")[0]}</small></button>${i<STORY.length-1?'<span class="track"></span>':""}`).join("");
@@ -211,14 +197,14 @@ function renderStory(){
  <div class="ep-top"><span class="ep-badge">EPISODE ${storyIdx+1} / ${STORY.length}</span><div class="ep-bar"><i style="width:${(storyIdx+1)/STORY.length*100}%"></i></div></div>
  <h3>${c.title}</h3>
  <div class="ep-block"><h4>1 · What happens</h4><p class="scene">${c.scene}</p>
- <div class="dialogue">${DIALOGUE[storyIdx].map(([who,say])=>`<div class="line ${who==="SANJEEVA"?"me":""}"><b>${who}</b><p>“${say}”</p></div>`).join("")}</div></div>
+ <div class="dialogue">${c.dialogue.map(([who,say])=>`<div class="line ${who==="SANJEEVA"?"me":""}"><b>${who}</b><p>“${say}”</p></div>`).join("")}</div></div>
  <div class="ep-block"><h4>2 · See it</h4><div class="story-visual">${c.visual.map((v,i)=>`${i?'<span class="arrow">→</span>':''}<span class="sv-box">${v}</span>`).join("")}</div></div>
  <div class="ep-block"><h4>3 · Do it in this order</h4><ol class="steps">${c.points.map(x=>`<li>${x}</li>`).join("")}</ol>
  <div class="story-cmds">${c.cmds.map((x,i)=>`<code><span>${i+1}</span>${esc(x)}</code>`).join("")}</div></div>
  <div class="ep-block story-q"><h4>4 · Your turn — answer to continue</h4><p><b>${c.q}</b></p><div class="opts">${c.opts.map((o,i)=>`<button data-opt="${i}">${o}</button>`).join("")}</div><p class="why" hidden></p></div>
- <div class="story-nav"><button id="storyPrev" ${storyIdx===0?"disabled":""}>← Previous episode</button><button id="storyNext" class="next">${storyIdx===STORY.length-1?"Finish — go to playground →":"Next episode →"}</button></div>`;
+ <div class="ep-sticky"><button id="stickyPrev" ${storyIdx===0?"disabled":""}>← Prev</button><span>Episode ${storyIdx+1}/${STORY.length}</span><button id="stickyNext">${storyIdx===STORY.length-1?"Finish →":"Next →"}</button></div><div class="story-nav"><button id="storyPrev" ${storyIdx===0?"disabled":""}>← Previous episode</button><button id="storyNext" class="next">${storyIdx===STORY.length-1?"Finish — go to playground →":"Next episode →"}</button></div>`;
  $$("#storyMain [data-opt]").forEach(b=>b.onclick=()=>{const ok=+b.dataset.opt===c.ans;b.classList.add(ok?"right":"wrong");const w=$("#storyMain .why");w.hidden=false;w.textContent=(ok?"✓ Correct. ":"✗ Try again. ")+c.why;if(ok&&!storyDone.has(storyIdx)){storyDone.add(storyIdx);localStorage.setItem("gv-story",JSON.stringify([...storyDone]));const stop=$(`#journey [data-story="${storyIdx}"]`);if(stop){stop.classList.add("done");stop.querySelector("span").textContent="✓"}}});
- const prev=$("#storyPrev"),next=$("#storyNext");
+ const prev=$("#storyPrev"),next=$("#storyNext");const sp=$("#stickyPrev"),sn=$("#stickyNext");if(sp)sp.onclick=()=>prev&&prev.click();if(sn)sn.onclick=()=>next&&next.click();
  if(prev)prev.onclick=()=>{storyIdx--;renderStory();$("#story").scrollIntoView({behavior:"smooth"})};
  if(next)next.onclick=()=>{if(storyIdx<STORY.length-1){storyIdx++;renderStory();$("#story").scrollIntoView({behavior:"smooth"})}else{$("#play").scrollIntoView({behavior:"smooth"})}};
 }
